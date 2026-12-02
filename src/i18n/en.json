@@ -1,0 +1,22 @@
+{
+  "%n points saved to %1": {
+    "one": "%n point saved to %1",
+    "other": "%n points saved to %1"
+  },
+  "%n triangles saved to %1": {
+    "one": "%n triangle saved to %1",
+    "other": "%n triangles saved to %1"
+  },
+  "%n missing pieces saved beside it.": {
+    "one": "%n missing piece saved beside it.",
+    "other": "%n missing pieces saved beside it."
+  },
+  "%n missing pieces rebuilt. Export saves each as its own STL.": {
+    "one": "%n missing piece rebuilt. Export saves it as its own STL.",
+    "other": "%n missing pieces rebuilt. Export saves each as its own STL."
+  },
+  "%n pieces": {
+    "one": "%n piece",
+    "other": "%n pieces"
+  }
+}

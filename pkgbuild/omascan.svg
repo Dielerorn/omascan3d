@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#FFD60A"/>
+  <!-- a cube caught by a fan of laser lines -->
+  <g fill="none" stroke="#151517" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M32 14 L50 24 L50 42 L32 52 L14 42 L14 24 Z"/>
+    <path d="M14 24 L32 34 L50 24 M32 34 L32 52"/>
+  </g>
+  <g stroke="#151517" stroke-width="2" stroke-linecap="round" opacity="0.55">
+    <path d="M20 31 L20 43"/>
+    <path d="M26 34 L26 46"/>
+    <path d="M38 34 L38 46"/>
+    <path d="M44 31 L44 43"/>
+  </g>
+</svg>

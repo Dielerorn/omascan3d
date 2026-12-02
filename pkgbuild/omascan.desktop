@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Omascan
+Comment=3D scanning with the Creality Raptor Pro
+Exec=omascan
+Icon=omascan
+Terminal=false
+Categories=Graphics;3DGraphics;Scanning;
+StartupWMClass=omascan
