@@ -5,7 +5,7 @@ ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 mkdir -p "$ROOT/build"
 cd "$ROOT/build"
 
-qmake6 "$ROOT/omascan.pro"
+qmake6 "$ROOT/omascan3d.pro"
 make -j"$(nproc)"
 
-echo "Built $ROOT/build/omascan"
+echo "Built $ROOT/build/omascan3d"

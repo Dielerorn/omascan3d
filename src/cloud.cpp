@@ -260,7 +260,7 @@ size_t PointCloud::savePly(const std::string &path, int minSupport) const {
         throw std::runtime_error("cannot write " + path);
     char header[512];
     const int length = std::snprintf(header, sizeof header,
-                                     "ply\nformat binary_little_endian 1.0\ncomment omascan, millimetres\n"
+                                     "ply\nformat binary_little_endian 1.0\ncomment omascan3d, millimetres\n"
                                      "element vertex %zu\n"
                                      "property float x\nproperty float y\nproperty float z\n"
                                      "property float nx\nproperty float ny\nproperty float nz\n"

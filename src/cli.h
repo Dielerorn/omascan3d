@@ -1,6 +1,6 @@
 #pragma once
 
-// The commands that need no display: `omascan info`, `record`, `process`.
+// The commands that need no display: `omascan3d info`, `record`, `process`.
 
 #include <QStringList>
 

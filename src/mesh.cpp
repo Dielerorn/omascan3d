@@ -186,7 +186,7 @@ void Mesh::saveStl(const std::string &path) const {
     QSaveFile file(QString::fromStdString(path));
     if (!file.open(QIODevice::WriteOnly))
         throw std::runtime_error("cannot write " + path);
-    char header[80] = "omascan, millimetres";
+    char header[80] = "omascan3d, millimetres";
     file.write(header, sizeof header);
     const uint32_t count = uint32_t(triangles.size());
     file.write(reinterpret_cast<const char *>(&count), 4);

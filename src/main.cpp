@@ -1,4 +1,4 @@
-// omascan — 3D scanning with the Creality Raptor Pro.
+// omascan3d — 3D scanning with the Creality Raptor Pro.
 
 #include <cstdio>
 
@@ -31,7 +31,7 @@ int main(int argc, char *argv[]) {
     // The headless commands need no display.
     if (cli::handles(arguments)) {
         QCoreApplication app(argc, argv);
-        app.setApplicationName("omascan");
+        app.setApplicationName("omascan3d");
         return cli::run(arguments);
     }
 
@@ -48,13 +48,13 @@ int main(int argc, char *argv[]) {
     QSurfaceFormat::setDefaultFormat(format);
 
     QGuiApplication app(argc, argv);
-    app.setApplicationName("omascan");
+    app.setApplicationName("omascan3d");
     app.setApplicationVersion("0.1.0");
 
-    // Matches the window to omascan.desktop, so the compositor (Wayland app_id)
+    // Matches the window to omascan3d.desktop, so the compositor (Wayland app_id)
     // and the launcher pick up the installed icon.
-    app.setDesktopFileName("omascan");
-    app.setWindowIcon(QIcon::fromTheme("omascan"));
+    app.setDesktopFileName("omascan3d");
+    app.setWindowIcon(QIcon::fromTheme("omascan3d"));
 
     // Without that context Qt aborts when the window first draws. Find out
     // now and say why instead.
@@ -62,8 +62,8 @@ int main(int argc, char *argv[]) {
         QOpenGLContext probe;
         probe.setFormat(format);
         if (!probe.create()) {
-            std::fprintf(stderr, "omascan: this display offers no OpenGL 3.3 core context, which the 3D view needs.\n"
-                                 "The commands without a window still work: see omascan help.\n");
+            std::fprintf(stderr, "omascan3d: this display offers no OpenGL 3.3 core context, which the 3D view needs.\n"
+                                 "The commands without a window still work: see omascan3d help.\n");
             return 1;
         }
     }
@@ -75,10 +75,10 @@ int main(int argc, char *argv[]) {
     Translator translator;
     app.installTranslator(&translator);
 
-    qmlRegisterType<CloudView>("Omascan", 1, 0, "CloudView");
-    qmlRegisterType<PreviewItem>("Omascan", 1, 0, "PreviewItem");
+    qmlRegisterType<CloudView>("Omascan3D", 1, 0, "CloudView");
+    qmlRegisterType<PreviewItem>("Omascan3D", 1, 0, "PreviewItem");
 
-    // `omascan open --replay DIR` plays a recording back in place of the
+    // `omascan3d open --replay DIR` plays a recording back in place of the
     // scanner; with --screenshot FILE the window saves a picture of itself
     // after --after seconds and quits, which is how the README's is made.
     // --scan, --hide-base, --glossy, --round and --find-pieces-at SECONDS

@@ -1,6 +1,6 @@
 QT += core gui qml quick quickcontrols2 testlib dbus opengl
 CONFIG += c++17 testcase
-TARGET = omascan_tests
+TARGET = omascan3d_tests
 TEMPLATE = app
 
 CONFIG += link_pkgconfig
@@ -35,7 +35,7 @@ HEADERS += \
     ../src/worker.h
 
 SOURCES += \
-    omascan_tests.cpp \
+    omascan3d_tests.cpp \
     ../src/backend.cpp \
     ../src/calibration.cpp \
     ../src/capture.cpp \

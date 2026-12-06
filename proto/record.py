@@ -33,7 +33,7 @@ MODES = {
 
 def notify(title, body="", urgency="normal"):
     try:
-        subprocess.run(["notify-send", "-u", urgency, "-t", "4000", "-a", "omascan", title, body],
+        subprocess.run(["notify-send", "-u", urgency, "-t", "4000", "-a", "omascan3d", title, body],
                        timeout=3, check=False)
     except Exception:
         pass
@@ -160,11 +160,11 @@ def main():
                                            np.ascontiguousarray(pr[1][:, ::-1]), cal, depth)
                     where = f"distance {dist / 10:.0f} cm (aim for 25-35)" if dist else "nothing in range yet"
                     meta.setdefault("distance_mm", []).append(dist)
-                    notify(f"omascan: recording in {s}", f"{args.kind} sweep, {args.seconds:.0f} s - {where}")
+                    notify(f"omascan3d: recording in {s}", f"{args.kind} sweep, {args.seconds:.0f} s - {where}")
                 t_end = time.time() + 1
                 while time.time() < t_end:
                     cap.read_pair(0.2)
-            notify("omascan: RECORDING", "move the scanner slowly", "critical")
+            notify("omascan3d: RECORDING", "move the scanner slowly", "critical")
         n = 0
         dropped = 0
         last = None
@@ -192,7 +192,7 @@ def main():
         print(json.dumps({"frames": n, "dropped": dropped, "fps": round(n / (time.time() - t0), 2),
                           "out": args.out}))
         if not args.quiet:
-            notify("omascan: done", f"{n} frames recorded")
+            notify("omascan3d: done", f"{n} frames recorded")
     finally:
         try:
             lasers_off(dev)

@@ -22,15 +22,15 @@ namespace cli {
 namespace {
 
 const char *Usage =
-    "omascan                         open the scanner window\n"
-    "omascan info [--json]           show the connected scanner and its calibration\n"
-    "omascan record <dir> [options]  record raw stereo frames for later processing\n"
+    "omascan3d                         open the scanner window\n"
+    "omascan3d info [--json]           show the connected scanner and its calibration\n"
+    "omascan3d record <dir> [options]  record raw stereo frames for later processing\n"
     "    --pattern cross|parallel    laser pattern (default cross)\n"
     "    --seconds N                 how long to record (default 30)\n"
     "    --exposure N                exposure in microseconds, 100-3000 (default 1000)\n"
     "    --current N                 cross laser drive, 100000-1500000 (default 400000)\n"
     "    --markers N                 marker light, 0-100 (default 50)\n"
-    "omascan process <dir> [options] turn a recording into a point cloud\n"
+    "omascan3d process <dir> [options] turn a recording into a point cloud\n"
     "    --out FILE                  where to write the points, as PLY (default <dir>/scan.ply)\n"
     "    --mesh FILE                 also write a surface mesh, as STL\n"
     "    --cell MM                   mesh grid spacing in millimetres (default 0.4)\n"
@@ -72,7 +72,7 @@ void print(const QJsonObject &object) {
 int fail(const Options &options, const QString &message) {
     if (options.json)
         print({{"ok", false}, {"error", message}});
-    std::fprintf(stderr, "omascan: %s\n", qPrintable(message));
+    std::fprintf(stderr, "omascan3d: %s\n", qPrintable(message));
     return 1;
 }
 

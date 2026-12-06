@@ -130,7 +130,7 @@ void PortalFilePicker::exportScan(const QUrl &suggestedUrl) {
     // Subscribe to the Response signal at the request path the portal will
     // derive from our handle_token before making the call, so a response
     // cannot slip past while the match rule is still being installed.
-    const QString token = QStringLiteral("omascan_%1").arg(QRandomGenerator::global()->generate());
+    const QString token = QStringLiteral("omascan3d_%1").arg(QRandomGenerator::global()->generate());
     options.insert(QStringLiteral("handle_token"), token);
     QString sender = bus.baseService().mid(1);
     sender.replace(QLatin1Char('.'), QLatin1Char('_'));

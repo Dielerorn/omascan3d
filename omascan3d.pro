@@ -1,7 +1,7 @@
 QT += core gui qml quick quickcontrols2 dbus opengl
 
 CONFIG += c++17 release
-TARGET = omascan
+TARGET = omascan3d
 TEMPLATE = app
 
 # OpenCV 5 split calib3d into geometry, stereo and calib; link only what the

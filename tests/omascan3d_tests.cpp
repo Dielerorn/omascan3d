@@ -173,7 +173,7 @@ void write(const QString &path, const QByteArray &contents) {
 
 }  // namespace
 
-class OmascanTests : public QObject {
+class Omascan3DTests : public QObject {
     Q_OBJECT
 
 private slots:
@@ -515,11 +515,11 @@ private slots:
         QVERIFY(base.has_value());
         QVERIFY(std::abs(base->height({0, 0, 300})) < 0.05);
         QVERIFY(base->height({0, 0, 280}) > 19);  // the dome's side is up
-        const size_t all = cloud.savePly(QDir::temp().filePath("omascan-test-all.ply").toStdString());
+        const size_t all = cloud.savePly(QDir::temp().filePath("omascan3d-test-all.ply").toStdString());
         cloud.setBase(base);
         QTemporaryDir dir;
         const size_t rest = cloud.savePly(dir.filePath("dome.ply").toStdString());
-        QFile::remove(QDir::temp().filePath("omascan-test-all.ply"));
+        QFile::remove(QDir::temp().filePath("omascan3d-test-all.ply"));
         QVERIFY(rest > 20000 && rest < all / 2);  // the dome stays, the board goes
         for (size_t i = 0; i < cloud.size(); ++i)
             if (cloud.kept(i, 3))
@@ -775,5 +775,5 @@ private slots:
     }
 };
 
-QTEST_MAIN(OmascanTests)
-#include "omascan_tests.moc"
+QTEST_MAIN(Omascan3DTests)
+#include "omascan3d_tests.moc"

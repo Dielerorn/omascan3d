@@ -1,8 +1,9 @@
-pkgname=omascan
+pkgname=omascan3d
 pkgver=0.1.0
 pkgrel=1
 pkgdesc='3D scanning with the Creality Raptor Pro, themed to Omarchy'
 arch=('x86_64')
+url='https://github.com/Dielerorn/omascan3d'
 license=('MIT')
 depends=('qt6-base' 'qt6-declarative' 'qt6-wayland' 'opencv' 'xdg-desktop-portal')
 makedepends=('gcc' 'make' 'pkgconf')
@@ -16,8 +17,8 @@ build() {
 
 package() {
   cd "$startdir/.."
-  install -Dm755 build/omascan "$pkgdir/usr/bin/omascan"
+  install -Dm755 build/omascan3d "$pkgdir/usr/bin/omascan3d"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 "$startdir/omascan.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/omascan.svg"
-  install -Dm644 "$startdir/omascan.desktop" "$pkgdir/usr/share/applications/omascan.desktop"
+  install -Dm644 "$startdir/omascan3d.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/omascan3d.svg"
+  install -Dm644 "$startdir/omascan3d.desktop" "$pkgdir/usr/share/applications/omascan3d.desktop"
 }

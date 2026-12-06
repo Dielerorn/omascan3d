@@ -1,9 +1,9 @@
-# Omascan
+# Omascan3D
 
-![Omascan scanning a shoe](docs/screenshot.png)
+![Omascan3D scanning a shoe](docs/screenshot.png)
 
 3D scanning with the Creality Raptor Pro on Linux. Creality's own software runs
-on Windows and macOS only; Omascan talks to the scanner directly through the
+on Windows and macOS only; Omascan3D talks to the scanner directly through the
 stock kernel camera driver, with no vendor code, and turns what its cameras see
 into a point cloud or a printable mesh.
 
@@ -53,8 +53,8 @@ open edges elsewhere.
 1. Stick marker dots on and around the object, a few centimetres apart and
    unevenly spaced. At least four must be in view at any time. A dot only
    counts while it shines: scanning spray, dust or a fingerprint on it leaves
-   it dull. Omascan circles dull dots in red and says so; wipe them clean.
-2. Plug the scanner into a USB 3 port and start Omascan.
+   it dull. Omascan3D circles dull dots in red and says so; wipe them clean.
+2. Plug the scanner into a USB 3 port and start Omascan3D.
 3. Aim at the object from about 30 cm. The distance bar turns green in range.
 4. Press Space and move slowly. The scan grows as you sweep; if tracking is
    lost, point back at a part you already scanned.
@@ -112,14 +112,14 @@ can measure with calipers and compare.
 ## Without the window
 
 ```sh
-omascan info                       # the connected scanner and its calibration
-omascan record sweep --seconds 30  # raw stereo frames to a directory
-omascan process sweep --mesh sweep.stl --remove-base 1
-omascan process sweep --surface glossy --pieces 1 --shape round --seam 0.5
-omascan open --replay sweep        # the window, fed from a recording
+omascan3d info                       # the connected scanner and its calibration
+omascan3d record sweep --seconds 30  # raw stereo frames to a directory
+omascan3d process sweep --mesh sweep.stl --remove-base 1
+omascan3d process sweep --surface glossy --pieces 1 --shape round --seam 0.5
+omascan3d open --replay sweep        # the window, fed from a recording
 ```
 
-Every command takes `--json`. `omascan help` lists the options.
+Every command takes `--json`. `omascan3d help` lists the options.
 
 ## Building
 
@@ -127,7 +127,7 @@ Needs Qt 6 (base, declarative), OpenCV and a C++17 compiler; on Omarchy all of
 it is already there.
 
 ```sh
-bin/build      # build/omascan
+bin/build      # build/omascan3d
 bin/test       # unit tests, no scanner needed
 bin/install    # makepkg -fsi: installs the package and the launcher entry
 ```
